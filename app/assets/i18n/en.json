@@ -54,6 +54,9 @@
     },
     "link": "Receive via link"
   },
+  "chatTab": {
+    "title": "Chat"
+  },
   "sendTab": {
     "title": "Send",
     "selection": {
@@ -104,6 +107,7 @@
       "languageOptions": {
         "system": "System"
       },
+      "defaultTab": "Default start tab",
       "saveWindowPlacement": "Save window position after quit",
       "saveWindowPlacementWindows": "Save window position after exit",
       "alwaysOnTop": "Always on top",

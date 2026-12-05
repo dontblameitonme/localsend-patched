@@ -95,10 +95,14 @@ class LocalSendApp extends StatelessWidget {
               builder: (context, child) => WindowBrightnessWatcher(child: child!),
               navigatorKey: context.read(navigationProvider).key,
               home: RouterinoHome(
-                builder: () => const HomePage(
-                  initialTab: HomeTab.receive,
-                  appStart: true,
-                ),
+                builder: () {
+                  final tabIndex = ref.watch(settingsProvider.select((s) => s.defaultTabIndex));
+                  final initialTab = (tabIndex >= 0 && tabIndex < HomeTab.values.length) ? HomeTab.values[tabIndex] : HomeTab.receive;
+                  return HomePage(
+                    initialTab: initialTab,
+                    appStart: true,
+                  );
+                },
               ),
             ),
           ),

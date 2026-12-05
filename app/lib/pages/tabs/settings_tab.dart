@@ -6,6 +6,7 @@ import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/pages/about/about_page.dart';
 import 'package:localsend_app/pages/changelog_page.dart';
 import 'package:localsend_app/pages/donation/donation_page.dart';
+import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/settings/network_interfaces_page.dart';
 import 'package:localsend_app/pages/tabs/settings_tab_controller.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
@@ -86,6 +87,22 @@ class SettingsTab extends StatelessWidget {
                   label: t.settingsTab.general.language,
                   buttonLabel: vm.settings.locale?.getLocaleName() ?? t.settingsTab.general.languageOptions.system,
                   onTap: () => vm.onTapLanguage(context),
+                ),
+                _SettingsEntry(
+                  label: t.settingsTab.general.defaultTab,
+                  child: CustomDropdownButton<int>(
+                    value: vm.settings.defaultTabIndex,
+                    items: HomeTab.values.map((tab) {
+                      return DropdownMenuItem(
+                        value: tab.index,
+                        alignment: Alignment.center,
+                        child: Text(tab.label),
+                      );
+                    }).toList(),
+                    onChanged: (tabIndex) async {
+                      await ref.notifier(settingsProvider).setDefaultTabIndex(tabIndex);
+                    },
+                  ),
                 ),
                 if (checkPlatformIsDesktop()) ...[
                   _BooleanEntry(

@@ -54,6 +54,9 @@
     },
     "link": "通过链接接收"
   },
+  "chatTab": {
+    "title": "消息"
+  },
   "sendTab": {
     "title": "发送",
     "selection": {
@@ -104,6 +107,7 @@
       "languageOptions": {
         "system": "跟随系统"
       },
+      "defaultTab": "默认打开页面",
       "saveWindowPlacement": "退出时保存窗口位置",
       "saveWindowPlacementWindows": "退出时保存窗口位置",
       "alwaysOnTop": "窗口置顶",

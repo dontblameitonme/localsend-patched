@@ -40,6 +40,8 @@ class SettingsState with SettingsStateMappable {
   final bool verifyChecksums; // verify checksums when receiving files
   final int discoveryTimeout;
   final bool advancedSettings;
+  final int defaultTabIndex;
+  final bool isSidebarCollapsed;
 
   const SettingsState({
     required this.showToken,
@@ -73,5 +75,7 @@ class SettingsState with SettingsStateMappable {
     required this.verifyChecksums,
     required this.discoveryTimeout,
     required this.advancedSettings,
+    this.defaultTabIndex = 0,
+    this.isSidebarCollapsed = false,
   });
 }

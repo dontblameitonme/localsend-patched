@@ -5,6 +5,8 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:localsend_app/gen/strings.g.dart';
+import 'package:localsend_app/model/chat/chat_conversation.dart';
+import 'package:localsend_app/model/chat/chat_message.dart';
 import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/model/persistence/favorite_device.dart';
 import 'package:localsend_app/model/persistence/quick_save_mode.dart';
@@ -58,6 +60,10 @@ const _receiveHistory = 'ls_receive_history';
 // Favorites
 const _favorites = 'ls_favorites';
 
+// Chat conversations and messages
+const _chatConversations = 'ls_chat_conversations';
+const _chatMessagesPrefix = 'ls_chat_messages_';
+
 // App Window Offset and Size info
 const _windowOffsetX = 'ls_window_offset_x';
 const _windowOffsetY = 'ls_window_offset_y';
@@ -96,6 +102,8 @@ const _createChecksums = 'ls_create_checksums';
 const _verifyChecksums = 'ls_verify_checksums';
 const _advancedSettingsKey = 'ls_advanced_settings';
 const _whatsNewKey = 'ls_whats_new';
+const _defaultTabKey = 'ls_default_tab';
+const _sidebarCollapsedKey = 'ls_sidebar_collapsed';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
   throw Exception('persistenceProvider not initialized');
@@ -273,6 +281,44 @@ class PersistenceService {
   Future<void> setFavorites(List<FavoriteDevice> entries) async {
     final favoritesRaw = entries.map((entry) => jsonEncode(entry.toJson())).toList();
     await _prefs.setStringList(_favorites, favoritesRaw);
+  }
+
+  List<ChatConversation> getChatConversations() {
+    final raw = _prefs.getStringList(_chatConversations) ?? [];
+    return raw.map((entry) {
+      try {
+        return ChatConversationMapper.fromJson(jsonDecode(entry));
+      } catch (e) {
+        _logger.warning('Could not parse chat conversation', e);
+        return null;
+      }
+    }).nonNulls.toList();
+  }
+
+  Future<void> setChatConversations(List<ChatConversation> entries) async {
+    final raw = entries.map((entry) => jsonEncode(entry.toJson())).toList();
+    await _prefs.setStringList(_chatConversations, raw);
+  }
+
+  List<ChatMessage> getChatMessages(String fingerprint) {
+    final raw = _prefs.getStringList('$_chatMessagesPrefix$fingerprint') ?? [];
+    return raw.map((entry) {
+      try {
+        return ChatMessageMapper.fromJson(jsonDecode(entry));
+      } catch (e) {
+        _logger.warning('Could not parse chat message', e);
+        return null;
+      }
+    }).nonNulls.toList();
+  }
+
+  Future<void> setChatMessages(String fingerprint, List<ChatMessage> messages) async {
+    final raw = messages.map((entry) => jsonEncode(entry.toJson())).toList();
+    await _prefs.setStringList('$_chatMessagesPrefix$fingerprint', raw);
+  }
+
+  Future<void> clearChatMessages(String fingerprint) async {
+    await _prefs.remove('$_chatMessagesPrefix$fingerprint');
   }
 
   String getShowToken() {
@@ -598,6 +644,22 @@ class PersistenceService {
 
   Future<void> setWhatsNew(String version) async {
     await _prefs.setString(_whatsNewKey, version);
+  }
+
+  int getDefaultTab() {
+    return _prefs.getInt(_defaultTabKey) ?? 0;
+  }
+
+  Future<void> setDefaultTab(int tabIndex) async {
+    await _prefs.setInt(_defaultTabKey, tabIndex);
+  }
+
+  bool isSidebarCollapsed() {
+    return _prefs.getBool(_sidebarCollapsedKey) ?? false;
+  }
+
+  Future<void> setSidebarCollapsed(bool isCollapsed) async {
+    await _prefs.setBool(_sidebarCollapsedKey, isCollapsed);
   }
 
   Future<void> clear() async {

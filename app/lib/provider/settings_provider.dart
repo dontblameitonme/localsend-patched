@@ -79,6 +79,8 @@ class SettingsService extends PureNotifier<SettingsState> {
     verifyChecksums: _persistence.getVerifyChecksums(),
     discoveryTimeout: _persistence.getDiscoveryTimeout(),
     advancedSettings: _persistence.getAdvancedSettingsEnabled(),
+    defaultTabIndex: _persistence.getDefaultTab(),
+    isSidebarCollapsed: _persistence.isSidebarCollapsed(),
   );
 
   Future<void> setAlias(String alias) async {
@@ -309,6 +311,20 @@ class SettingsService extends PureNotifier<SettingsState> {
     await _persistence.setVerifyChecksums(verifyChecksums);
     state = state.copyWith(
       verifyChecksums: verifyChecksums,
+    );
+  }
+
+  Future<void> setDefaultTabIndex(int index) async {
+    await _persistence.setDefaultTab(index);
+    state = state.copyWith(
+      defaultTabIndex: index,
+    );
+  }
+
+  Future<void> setSidebarCollapsed(bool isCollapsed) async {
+    await _persistence.setSidebarCollapsed(isCollapsed);
+    state = state.copyWith(
+      isSidebarCollapsed: isCollapsed,
     );
   }
 }

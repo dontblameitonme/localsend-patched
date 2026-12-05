@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   late final Translations$general$en general = Translations$general$en.internal(_root);
   late final Translations$receiveTab$en receiveTab = Translations$receiveTab$en.internal(_root);
+  late final Translations$chatTab$en chatTab = Translations$chatTab$en.internal(_root);
   late final Translations$sendTab$en sendTab = Translations$sendTab$en.internal(_root);
   late final Translations$settingsTab$en settingsTab = Translations$settingsTab$en.internal(_root);
   late final Translations$troubleshootPage$en troubleshootPage = Translations$troubleshootPage$en.internal(_root);
@@ -214,6 +215,18 @@ class Translations$receiveTab$en {
 
   /// en: 'Receive via link'
   String get link => 'Receive via link';
+}
+
+// Path: chatTab
+class Translations$chatTab$en {
+  Translations$chatTab$en.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Chat'
+  String get title => 'Chat';
 }
 
 // Path: sendTab
@@ -1076,6 +1089,9 @@ class Translations$settingsTab$general$en {
   late final Translations$settingsTab$general$languageOptions$en languageOptions = Translations$settingsTab$general$languageOptions$en.internal(
     _root,
   );
+
+  /// en: 'Default start tab'
+  String get defaultTab => 'Default start tab';
 
   /// en: 'Save window position after quit'
   String get saveWindowPlacement => 'Save window position after quit';

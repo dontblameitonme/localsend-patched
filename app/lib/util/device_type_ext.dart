@@ -11,4 +11,14 @@ extension DeviceTypeExt on DeviceType {
       DeviceType.server => Icons.dns,
     };
   }
+
+  String get label {
+    return switch (this) {
+      DeviceType.mobile => 'Mobile',
+      DeviceType.desktop => 'Desktop',
+      DeviceType.web => 'Web',
+      DeviceType.headless => 'Headless',
+      DeviceType.server => 'Server',
+    };
+  }
 }

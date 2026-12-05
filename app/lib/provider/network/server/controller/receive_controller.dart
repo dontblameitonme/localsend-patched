@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:localsend_app/model/chat/chat_message.dart';
 import 'package:localsend_app/model/state/server/receive_session_state.dart';
 import 'package:localsend_app/model/state/server/receiving_file.dart';
 import 'package:localsend_app/pages/home_page.dart';
 import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/pages/progress_page.dart';
 import 'package:localsend_app/pages/receive_page.dart';
+import 'package:localsend_app/provider/chat/chat_provider.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/provider/favorites_provider.dart';
 import 'package:localsend_app/provider/file_transfer_provider.dart';
@@ -162,9 +164,26 @@ class ReceiveController {
       await showFromTray();
     }
 
+    final hasKnownSender = senderFingerprint != null && senderFingerprint.isNotEmpty;
+    final activeChatFingerprint = server.ref.read(chatProvider).activeFingerprint;
     final message = server.getState().session?.message;
     if (message != null) {
       // Message already received
+      final senderAlias = server.getState().session!.senderAlias;
+
+      if (hasKnownSender) {
+        await server.ref.redux(chatProvider).dispatchAsync(
+          ReceiveChatMessageAction(
+            sender: server.getState().session!.sender,
+            senderAlias: senderAlias,
+            type: ChatMessageType.text,
+            content: message,
+            localPath: null,
+            fileSize: utf8.encode(message).length,
+          ),
+        );
+      }
+
       await server.ref
           .redux(receiveHistoryProvider)
           .dispatchAsync(
@@ -176,10 +195,24 @@ class ReceiveController {
               savedToGallery: false,
               isMessage: true,
               fileSize: utf8.encode(message).length,
-              senderAlias: server.getState().session!.senderAlias,
+              senderAlias: senderAlias,
               timestamp: DateTime.now().toUtc(),
             ),
           );
+
+      if (hasKnownSender && activeChatFingerprint == senderFingerprint) {
+        // Automatically accept without modal popup when in the chat room with this user
+        await acceptFileRequest({});
+        return;
+      }
+    }
+
+    if (hasKnownSender && activeChatFingerprint == senderFingerprint) {
+      // When actively in chat with this sender, automatically accept incoming files without modal popup
+      await acceptFileRequest({
+        for (final f in files.values) f.id: f.fileName,
+      });
+      return;
     }
 
     final receiveProvider = ViewProvider((ref) {
@@ -352,7 +385,20 @@ class ReceiveController {
         ),
       );
 
-      // Track it in history
+      // Track it in history and chat
+      if (receiveState.sender.fingerprint.isNotEmpty) {
+        await server.ref.redux(chatProvider).dispatchAsync(
+          ReceiveChatMessageAction(
+            sender: receiveState.sender,
+            senderAlias: receiveState.senderAlias,
+            type: fileType == FileType.image ? ChatMessageType.image : ChatMessageType.file,
+            content: receivingFile.desiredName!,
+            localPath: filePath,
+            fileSize: receivingFile.file.size,
+          ),
+        );
+      }
+
       await server.ref
           .redux(receiveHistoryProvider)
           .dispatchAsync(

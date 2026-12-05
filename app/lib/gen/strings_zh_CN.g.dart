@@ -46,6 +46,8 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
   @override
   late final Translations$receiveTab$zh_CN receiveTab = Translations$receiveTab$zh_CN.internal(_root);
   @override
+  late final Translations$chatTab$zh_CN chatTab = Translations$chatTab$zh_CN.internal(_root);
+  @override
   late final Translations$sendTab$zh_CN sendTab = Translations$sendTab$zh_CN.internal(_root);
   @override
   late final Translations$settingsTab$zh_CN settingsTab = Translations$settingsTab$zh_CN.internal(_root);
@@ -197,6 +199,17 @@ class Translations$receiveTab$zh_CN extends Translations$receiveTab$en {
   late final Translations$receiveTab$quickSave$zh_CN quickSave = Translations$receiveTab$quickSave$zh_CN.internal(_root);
   @override
   String get link => '通过链接接收';
+}
+
+// Path: chatTab
+class Translations$chatTab$zh_CN extends Translations$chatTab$en {
+  Translations$chatTab$zh_CN.internal(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+  final TranslationsZhCn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => '消息';
 }
 
 // Path: sendTab
@@ -947,6 +960,8 @@ class Translations$settingsTab$general$zh_CN extends Translations$settingsTab$ge
   late final Translations$settingsTab$general$languageOptions$zh_CN languageOptions = Translations$settingsTab$general$languageOptions$zh_CN.internal(
     _root,
   );
+  @override
+  String get defaultTab => '默认打开页面';
   @override
   String get saveWindowPlacement => '退出时保存窗口位置';
   @override

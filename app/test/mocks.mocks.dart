@@ -6,19 +6,22 @@
 import 'dart:async' as _i5;
 import 'dart:ui' as _i3;
 
-import 'package:flutter/material.dart' as _i9;
-import 'package:localsend_app/gen/strings.g.dart' as _i11;
-import 'package:localsend_app/model/persistence/color_mode.dart' as _i10;
+import 'package:flutter/material.dart' as _i11;
+import 'package:localsend_app/gen/strings.g.dart' as _i13;
+import 'package:localsend_app/model/chat/chat_conversation.dart' as _i8;
+import 'package:localsend_app/model/chat/chat_message.dart' as _i9;
+import 'package:localsend_app/model/persistence/color_mode.dart' as _i12;
 import 'package:localsend_app/model/persistence/favorite_device.dart' as _i7;
-import 'package:localsend_app/model/persistence/quick_save_mode.dart' as _i12;
-import 'package:localsend_app/model/persistence/receive_history_entry.dart' as _i6;
-import 'package:localsend_app/model/send_mode.dart' as _i13;
+import 'package:localsend_app/model/persistence/quick_save_mode.dart' as _i14;
+import 'package:localsend_app/model/persistence/receive_history_entry.dart'
+    as _i6;
+import 'package:localsend_app/model/send_mode.dart' as _i15;
 import 'package:localsend_app/provider/persistence_provider.dart' as _i4;
-import 'package:localsend_isolates/model/device.dart' as _i14;
+import 'package:localsend_isolates/model/device.dart' as _i16;
 import 'package:localsend_isolates/model/stored_security_context.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i8;
-import 'package:shared_preferences/shared_preferences.dart' as _i15;
+import 'package:mockito/src/dummies.dart' as _i10;
+import 'package:shared_preferences/shared_preferences.dart' as _i17;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -35,18 +38,22 @@ import 'package:shared_preferences/shared_preferences.dart' as _i15;
 // ignore_for_file: subtype_of_sealed_class
 // ignore_for_file: invalid_use_of_internal_member
 
-class _FakeStoredSecurityContext_0 extends _i1.SmartFake implements _i2.StoredSecurityContext {
-  _FakeStoredSecurityContext_0(Object parent, Invocation parentInvocation) : super(parent, parentInvocation);
+class _FakeStoredSecurityContext_0 extends _i1.SmartFake
+    implements _i2.StoredSecurityContext {
+  _FakeStoredSecurityContext_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeColor_1 extends _i1.SmartFake implements _i3.Color {
-  _FakeColor_1(Object parent, Invocation parentInvocation) : super(parent, parentInvocation);
+  _FakeColor_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [PersistenceService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService {
+class MockPersistenceService extends _i1.Mock
+    implements _i4.PersistenceService {
   @override
   bool get isFirstAppStart =>
       (super.noSuchMethod(
@@ -144,14 +151,62 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
+  List<_i8.ChatConversation> getChatConversations() =>
+      (super.noSuchMethod(
+            Invocation.method(#getChatConversations, []),
+            returnValue: <_i8.ChatConversation>[],
+            returnValueForMissingStub: <_i8.ChatConversation>[],
+          )
+          as List<_i8.ChatConversation>);
+
+  @override
+  _i5.Future<void> setChatConversations(List<_i8.ChatConversation>? entries) =>
+      (super.noSuchMethod(
+            Invocation.method(#setChatConversations, [entries]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  List<_i9.ChatMessage> getChatMessages(String? fingerprint) =>
+      (super.noSuchMethod(
+            Invocation.method(#getChatMessages, [fingerprint]),
+            returnValue: <_i9.ChatMessage>[],
+            returnValueForMissingStub: <_i9.ChatMessage>[],
+          )
+          as List<_i9.ChatMessage>);
+
+  @override
+  _i5.Future<void> setChatMessages(
+    String? fingerprint,
+    List<_i9.ChatMessage>? messages,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#setChatMessages, [fingerprint, messages]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<void> clearChatMessages(String? fingerprint) =>
+      (super.noSuchMethod(
+            Invocation.method(#clearChatMessages, [fingerprint]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
   String getShowToken() =>
       (super.noSuchMethod(
             Invocation.method(#getShowToken, []),
-            returnValue: _i8.dummyValue<String>(
+            returnValue: _i10.dummyValue<String>(
               this,
               Invocation.method(#getShowToken, []),
             ),
-            returnValueForMissingStub: _i8.dummyValue<String>(
+            returnValueForMissingStub: _i10.dummyValue<String>(
               this,
               Invocation.method(#getShowToken, []),
             ),
@@ -162,11 +217,11 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
   String getAlias() =>
       (super.noSuchMethod(
             Invocation.method(#getAlias, []),
-            returnValue: _i8.dummyValue<String>(
+            returnValue: _i10.dummyValue<String>(
               this,
               Invocation.method(#getAlias, []),
             ),
-            returnValueForMissingStub: _i8.dummyValue<String>(
+            returnValueForMissingStub: _i10.dummyValue<String>(
               this,
               Invocation.method(#getAlias, []),
             ),
@@ -183,16 +238,16 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i9.ThemeMode getTheme() =>
+  _i11.ThemeMode getTheme() =>
       (super.noSuchMethod(
             Invocation.method(#getTheme, []),
-            returnValue: _i9.ThemeMode.system,
-            returnValueForMissingStub: _i9.ThemeMode.system,
+            returnValue: _i11.ThemeMode.system,
+            returnValueForMissingStub: _i11.ThemeMode.system,
           )
-          as _i9.ThemeMode);
+          as _i11.ThemeMode);
 
   @override
-  _i5.Future<void> setTheme(_i9.ThemeMode? theme) =>
+  _i5.Future<void> setTheme(_i11.ThemeMode? theme) =>
       (super.noSuchMethod(
             Invocation.method(#setTheme, [theme]),
             returnValue: _i5.Future<void>.value(),
@@ -201,16 +256,16 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i10.ColorMode getColorMode() =>
+  _i12.ColorMode getColorMode() =>
       (super.noSuchMethod(
             Invocation.method(#getColorMode, []),
-            returnValue: _i10.ColorMode.system,
-            returnValueForMissingStub: _i10.ColorMode.system,
+            returnValue: _i12.ColorMode.system,
+            returnValueForMissingStub: _i12.ColorMode.system,
           )
-          as _i10.ColorMode);
+          as _i12.ColorMode);
 
   @override
-  _i5.Future<void> setColorMode(_i10.ColorMode? color) =>
+  _i5.Future<void> setColorMode(_i12.ColorMode? color) =>
       (super.noSuchMethod(
             Invocation.method(#setColorMode, [color]),
             returnValue: _i5.Future<void>.value(),
@@ -243,7 +298,7 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> setLocale(_i11.AppLocale? locale) =>
+  _i5.Future<void> setLocale(_i13.AppLocale? locale) =>
       (super.noSuchMethod(
             Invocation.method(#setLocale, [locale]),
             returnValue: _i5.Future<void>.value(),
@@ -387,11 +442,11 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
   String getMulticastGroup() =>
       (super.noSuchMethod(
             Invocation.method(#getMulticastGroup, []),
-            returnValue: _i8.dummyValue<String>(
+            returnValue: _i10.dummyValue<String>(
               this,
               Invocation.method(#getMulticastGroup, []),
             ),
-            returnValueForMissingStub: _i8.dummyValue<String>(
+            returnValueForMissingStub: _i10.dummyValue<String>(
               this,
               Invocation.method(#getMulticastGroup, []),
             ),
@@ -471,16 +526,16 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i12.QuickSaveMode getQuickSave() =>
+  _i14.QuickSaveMode getQuickSave() =>
       (super.noSuchMethod(
             Invocation.method(#getQuickSave, []),
-            returnValue: _i12.QuickSaveMode.off,
-            returnValueForMissingStub: _i12.QuickSaveMode.off,
+            returnValue: _i14.QuickSaveMode.off,
+            returnValueForMissingStub: _i14.QuickSaveMode.off,
           )
-          as _i12.QuickSaveMode);
+          as _i14.QuickSaveMode);
 
   @override
-  _i5.Future<void> setQuickSave(_i12.QuickSaveMode? mode) =>
+  _i5.Future<void> setQuickSave(_i14.QuickSaveMode? mode) =>
       (super.noSuchMethod(
             Invocation.method(#setQuickSave, [mode]),
             returnValue: _i5.Future<void>.value(),
@@ -552,16 +607,16 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
-  _i13.SendMode getSendMode() =>
+  _i15.SendMode getSendMode() =>
       (super.noSuchMethod(
             Invocation.method(#getSendMode, []),
-            returnValue: _i13.SendMode.single,
-            returnValueForMissingStub: _i13.SendMode.single,
+            returnValue: _i15.SendMode.single,
+            returnValueForMissingStub: _i15.SendMode.single,
           )
-          as _i13.SendMode);
+          as _i15.SendMode);
 
   @override
-  _i5.Future<void> setSendMode(_i13.SendMode? mode) =>
+  _i5.Future<void> setSendMode(_i15.SendMode? mode) =>
       (super.noSuchMethod(
             Invocation.method(#setSendMode, [mode]),
             returnValue: _i5.Future<void>.value(),
@@ -624,6 +679,24 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as bool);
 
   @override
+  _i5.Future<void> setAlwaysOnTop(bool? alwaysOnTop) =>
+      (super.noSuchMethod(
+            Invocation.method(#setAlwaysOnTop, [alwaysOnTop]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  bool getAlwaysOnTop() =>
+      (super.noSuchMethod(
+            Invocation.method(#getAlwaysOnTop, []),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
   _i5.Future<void> setEnableAnimations(bool? enableAnimations) =>
       (super.noSuchMethod(
             Invocation.method(#setEnableAnimations, [enableAnimations]),
@@ -642,7 +715,7 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as bool);
 
   @override
-  _i5.Future<void> setDeviceType(_i14.DeviceType? deviceType) =>
+  _i5.Future<void> setDeviceType(_i16.DeviceType? deviceType) =>
       (super.noSuchMethod(
             Invocation.method(#setDeviceType, [deviceType]),
             returnValue: _i5.Future<void>.value(),
@@ -669,6 +742,42 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
+  int getDefaultTab() =>
+      (super.noSuchMethod(
+            Invocation.method(#getDefaultTab, []),
+            returnValue: 0,
+            returnValueForMissingStub: 0,
+          )
+          as int);
+
+  @override
+  _i5.Future<void> setDefaultTab(int? tabIndex) =>
+      (super.noSuchMethod(
+            Invocation.method(#setDefaultTab, [tabIndex]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  bool isSidebarCollapsed() =>
+      (super.noSuchMethod(
+            Invocation.method(#isSidebarCollapsed, []),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  _i5.Future<void> setSidebarCollapsed(bool? isCollapsed) =>
+      (super.noSuchMethod(
+            Invocation.method(#setSidebarCollapsed, [isCollapsed]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
   _i5.Future<void> clear() =>
       (super.noSuchMethod(
             Invocation.method(#clear, []),
@@ -681,7 +790,7 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
 /// A class which mocks [SharedPreferences].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSharedPreferences extends _i1.Mock implements _i15.SharedPreferences {
+class MockSharedPreferences extends _i1.Mock implements _i17.SharedPreferences {
   @override
   Set<String> getKeys() =>
       (super.noSuchMethod(
